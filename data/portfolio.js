@@ -105,6 +105,7 @@ window.PORTFOLIO = {
         {"url":"https://www.youtube.com/watch?v=29HgI9NiGkw","title":"내가 왜 니네 관리자야.","label":"2026.08.22."},
         {"url":"https://www.youtube.com/watch?v=txSbS_708hg","title":"이렇게 하면 나오시는 거죠 군주님?","label":"2026.08.28."},
         {"url":"https://youtu.be/gqEljL0UWRM?si=8obEsyNA4PwZuBaE","title":"\"무너진 세계 1위\"","label":"2026.11.09."},
+        {"url":"https://youtu.be/JAica_QMUXc?si=FsoXSEwic1YzVGX4","title":"턴깎 세계 1위의 품격","label":"2026.12.12."},
         {"url":"https://www.youtube.com/shorts/wvjBEmFp3vs","title":"이렇게 무서워서 취직 하겠냐?","label":"2026.06.22."},
         {"url":"https://www.youtube.com/shorts/j96l2DTiiT4","title":"얘네 좋다며 얘네 좋다며 얘네 좋다며 얘네 좋다며 얘네 좋다며 얘네 좋다며","label":"2026.07.03."},
         {"url":"https://www.youtube.com/shorts/oDSiJExDgAU","title":"지금까지 로보토미 시리즈를 시청해주신 여러분들 감사드립니다.","label":"2026.07.09."},
