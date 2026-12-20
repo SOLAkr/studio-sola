@@ -542,6 +542,27 @@ html.seen-intro #intro{display:none}
 #scroll-hint.sh-touch{padding:18px 22px}#scroll-hint.sh-touch .sh-mouse,#scroll-hint.sh-touch .sh-chev{display:none}#scroll-hint.sh-touch .sh-phone{width:26px;height:41px;border-width:2px;border-radius:6px;opacity:1}#scroll-hint.sh-touch .sh-phone::before{top:3px;width:7px;height:2px;margin-left:-3.5px}#scroll-hint.sh-touch .sh-phone::after{bottom:6px;width:7px;height:7px;margin-left:-3.5px;--sw:-17px}
 @keyframes shSwipe{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{transform:translateY(var(--sw,-17px));opacity:1}100%{transform:translateY(var(--sw,-17px));opacity:0}}
 @media (prefers-reduced-motion:reduce){#scroll-hint .sh-chev svg,#scroll-hint .sh-mouse::after,#scroll-hint .sh-phone::after{animation:none;opacity:1}}
+
+/* 우하단 플러그인 사이트 버튼: 누르면 작은 카드가 펼쳐지고, 카드의 버튼으로 플러그인 사이트로 이동 */
+#plg{position:fixed;right:24px;bottom:24px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:12px;font-family:Pretendard,system-ui,sans-serif}
+#plg .plg-fab{appearance:none;cursor:pointer;position:relative;width:60px;height:60px;padding:0;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#141414;border:1px solid rgba(255,255,255,0.14);color:#FFFFFF;box-shadow:0 12px 32px rgba(0,0,0,0.5);transition:background .2s,border-color .2s,transform .2s cubic-bezier(.22,.8,.24,1)}
+#plg .plg-fab:hover{background:var(--sc-10,#3D7BFF);border-color:var(--sc-10,#3D7BFF);transform:translateY(-2px)}
+#plg .plg-fab:focus-visible,#plg .plg-go:focus-visible{outline:2px solid #A8C6FF;outline-offset:3px}
+#plg .plg-ic,#plg .plg-x{position:absolute;left:50%;top:50%;transition:transform .3s cubic-bezier(.22,.8,.24,1),opacity .2s}
+#plg .plg-ic{margin:-14px 0 0 -14px}
+#plg .plg-x{margin:-11px 0 0 -11px;opacity:0;transform:rotate(-90deg) scale(.6)}
+#plg.on .plg-ic{opacity:0;transform:rotate(90deg) scale(.6)}
+#plg.on .plg-x{opacity:1;transform:none}
+#plg .plg-card{width:300px;box-sizing:border-box;display:flex;flex-direction:column;gap:16px;padding:20px;border-radius:20px;background:#121212;border:1px solid rgba(255,255,255,0.12);box-shadow:0 24px 60px rgba(0,0,0,0.6);transform-origin:100% 100%;opacity:0;transform:translateY(12px) scale(.92);visibility:hidden;pointer-events:none;transition:opacity .2s ease,transform .35s cubic-bezier(.34,1.4,.5,1),visibility 0s linear .35s}
+#plg.on .plg-card{opacity:1;transform:none;visibility:visible;pointer-events:auto;transition:opacity .2s ease,transform .35s cubic-bezier(.34,1.4,.5,1),visibility 0s}
+#plg .plg-img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:12px;border:1px solid rgba(255,255,255,0.08);background:#05050C}
+#plg .plg-eye{margin:0;font-size:12px;font-weight:700;letter-spacing:.12em;color:var(--sc-11,#A8C6FF)}
+#plg .plg-t{margin:0;font-size:18px;font-weight:800;color:#FFFFFF}
+#plg .plg-d{margin:0;font-size:14px;line-height:1.55;color:#A0A0A0}
+#plg .plg-go{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;border-radius:12px;background:var(--sc-10,#3D7BFF);color:#FFFFFF;font-size:15px;font-weight:700;text-decoration:none;transition:filter .2s}
+#plg .plg-go:hover{filter:brightness(1.12)}
+@media (max-width:760px){#plg{right:14px;bottom:calc(84px + env(safe-area-inset-bottom, 0px))}#plg .plg-fab{width:54px;height:54px}#plg .plg-card{width:calc(100vw - 28px)}}
+@media (prefers-reduced-motion:reduce){#plg .plg-card,#plg .plg-ic,#plg .plg-x,#plg .plg-fab{transition:none}}
 </style>
 </head>
 <body>
@@ -618,6 +639,34 @@ html.seen-intro #intro{display:none}
   window.addEventListener('resize',fit); window.addEventListener('orientationchange',function(){ setTimeout(fit,200); });
   if(mq&&mq.addEventListener) mq.addEventListener('change',fit);
   if(document.fonts&&document.fonts.ready) document.fonts.ready.then(fit);
+})();
+</script>
+<!-- 우하단 플러그인 사이트 버튼 (주소는 아래 PLUGIN_URL 한 줄만 바꾸면 됩니다) -->
+<div id="plg">
+<div class="plg-card" id="plg-card" role="dialog" aria-label="플러그인 사이트 안내" aria-hidden="true">
+<img class="plg-img" src="assets/so-hub-card.jpg" alt="SO Hub 아이콘" width="960" height="540" decoding="async">
+<div style="display:flex;flex-direction:column;gap:6px">
+<p class="plg-eye">PLUGIN</p>
+<p class="plg-t">STUDIO SOLA 플러그인</p>
+<p class="plg-d">편집 시간을 줄여 주는 프리미어 프로 플러그인 SOfit · SOkey를 소개합니다.</p>
+</div>
+<a class="plg-go" id="plg-go" href="#" target="_blank" rel="noopener" tabindex="-1"><span>플러그인 사이트 가기</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"></path></svg></a>
+</div>
+<button type="button" class="plg-fab" id="plg-fab" aria-expanded="false" aria-controls="plg-card" aria-label="플러그인 사이트 안내 열기">
+<svg class="plg-ic" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M5.2 5.6V5.1A1.9 1.9 0 0 1 7.1 3.2H8.7A1.9 1.9 0 0 1 10.6 5.1V5.6H13.4V5.1A1.9 1.9 0 0 1 15.3 3.2H16.9A1.9 1.9 0 0 1 18.8 5.1V5.6A3.2 3.2 0 0 1 22 8.8V17.6A3.2 3.2 0 0 1 18.8 20.8H5.2A3.2 3.2 0 0 1 2 17.6V8.8A3.2 3.2 0 0 1 5.2 5.6Z"></path></svg>
+<svg class="plg-x" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+</button>
+</div>
+<script>
+(function(){
+  var PLUGIN_URL='https://solakr.github.io/so-plugin/'; // ← 플러그인 사이트 주소
+  var box=document.getElementById('plg'), fab=document.getElementById('plg-fab'), card=document.getElementById('plg-card'), go=document.getElementById('plg-go');
+  if(!box) return;
+  go.href=PLUGIN_URL;
+  function set(on){ box.classList.toggle('on',on); fab.setAttribute('aria-expanded',on?'true':'false'); fab.setAttribute('aria-label',on?'플러그인 사이트 안내 닫기':'플러그인 사이트 안내 열기'); card.setAttribute('aria-hidden',on?'false':'true'); go.tabIndex=on?0:-1; }
+  fab.addEventListener('click',function(){ set(!box.classList.contains('on')); });
+  document.addEventListener('pointerdown',function(e){ if(box.classList.contains('on') && !box.contains(e.target)) set(false); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape' && box.classList.contains('on')){ set(false); fab.focus(); } });
 })();
 </script>
 <noscript><p style="color:#fff;font-family:sans-serif;padding:24px">이 사이트는 자바스크립트가 필요합니다.</p></noscript>
